@@ -2,9 +2,11 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import AuthTopBar from './AuthTopBar'
 import SockLogo from './SockLogo'
+import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
-import { rememberSignupSource, trackEvent } from '../lib/analytics'
+import { rememberSignupSource, trackEvent, type ConversionSource } from '../lib/analytics'
 import { CALCULATORS } from '../lib/calculators'
+import { rememberReturnTo } from '../lib/returnTo'
 
 // The small public calculators answer one question each and need no account.
 // They share this frame: the same header as the other public pages, the
@@ -15,6 +17,18 @@ export interface Faq {
   answer: string
 }
 
+/** The way into the app from a tool that is not about savings, such as the rent split. */
+export interface CalculatorCta {
+  title: string
+  text: string
+  /** Button for someone without an account; it leads to sign-up and then to `to`. */
+  label: string
+  /** Button for someone already signed in, who goes straight to `to`. */
+  signedInLabel: string
+  to: string
+  source: ConversionSource
+}
+
 interface Props {
   path: string
   title: string
@@ -23,6 +37,48 @@ interface Props {
   method: string[]
   faq: Faq[]
   articles: { slug: string; title: string }[]
+  /** Defaults to the savings-and-investments pitch the first calculators share. */
+  cta?: CalculatorCta
+  disclaimer?: string
+}
+
+const CTA_PRIMARY =
+  'inline-block rounded-full bg-accent-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-800'
+
+function OwnCta({ cta }: { cta: CalculatorCta }) {
+  const { t } = useLanguage()
+  const { user } = useAuth()
+  return (
+    <aside className="rounded-xl border border-accent-200 dark:border-accent-800 bg-accent-50 dark:bg-accent-950/40 p-6">
+      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{t(cta.title)}</h2>
+      <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{t(cta.text)}</p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        {user ? (
+          <Link to={cta.to} className={CTA_PRIMARY}>
+            {t(cta.signedInLabel)}
+          </Link>
+        ) : (
+          <Link
+            to="/register"
+            onClick={() => {
+              rememberReturnTo(cta.to)
+              trackEvent('register_clicked', { source: cta.source })
+              rememberSignupSource(cta.source)
+            }}
+            className={CTA_PRIMARY}
+          >
+            {t(cta.label)}
+          </Link>
+        )}
+        <Link
+          to="/rozliczenia"
+          className="inline-block rounded-full border border-accent-300 dark:border-accent-700 px-6 py-2.5 text-sm font-semibold text-accent-800 dark:text-accent-300 transition hover:bg-accent-100 dark:hover:bg-accent-900/40"
+        >
+          {t('Zobacz, jak działa')}
+        </Link>
+      </div>
+    </aside>
+  )
 }
 
 export function Field({
@@ -91,7 +147,7 @@ export function ResultRow({ label, value, strong }: { label: string; value: stri
   )
 }
 
-export default function CalculatorShell({ path, title, lead, children, method, faq, articles }: Props) {
+export default function CalculatorShell({ path, title, lead, children, method, faq, articles, cta, disclaimer }: Props) {
   const { t } = useLanguage()
 
   return (
@@ -126,32 +182,36 @@ export default function CalculatorShell({ path, title, lead, children, method, f
           </ul>
         </section>
 
-        <aside className="rounded-xl border border-accent-200 dark:border-accent-800 bg-accent-50 dark:bg-accent-950/40 p-6">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{t('Policz to na swoich prawdziwych liczbach')}</h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-            {t(
-              'Kalkulator daje jedną liczbę na dziś. skieta liczy to samo co miesiąc dla Twoich kont, lokat, obligacji i akcji, z zyskiem po podatku Belki. Za darmo, bez reklam i bez podpinania banku.',
-            )}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link
-              to="/register"
-              onClick={() => {
-                trackEvent('register_clicked', { source: 'calculator' })
-                rememberSignupSource('calculator')
-              }}
-              className="inline-block rounded-full bg-accent-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-800"
-            >
-              {t('Załóż darmowe konto →')}
-            </Link>
-            <Link
-              to="/"
-              className="inline-block rounded-full border border-accent-300 dark:border-accent-700 px-6 py-2.5 text-sm font-semibold text-accent-800 dark:text-accent-300 transition hover:bg-accent-100 dark:hover:bg-accent-900/40"
-            >
-              {t('Zobacz, jak działa')}
-            </Link>
-          </div>
-        </aside>
+        {cta ? (
+          <OwnCta cta={cta} />
+        ) : (
+          <aside className="rounded-xl border border-accent-200 dark:border-accent-800 bg-accent-50 dark:bg-accent-950/40 p-6">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{t('Policz to na swoich prawdziwych liczbach')}</h2>
+            <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+              {t(
+                'Kalkulator daje jedną liczbę na dziś. skieta liczy to samo co miesiąc dla Twoich kont, lokat, obligacji i akcji, z zyskiem po podatku Belki. Za darmo, bez reklam i bez podpinania banku.',
+              )}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                to="/register"
+                onClick={() => {
+                  trackEvent('register_clicked', { source: 'calculator' })
+                  rememberSignupSource('calculator')
+                }}
+                className="inline-block rounded-full bg-accent-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-800"
+              >
+                {t('Załóż darmowe konto →')}
+              </Link>
+              <Link
+                to="/"
+                className="inline-block rounded-full border border-accent-300 dark:border-accent-700 px-6 py-2.5 text-sm font-semibold text-accent-800 dark:text-accent-300 transition hover:bg-accent-100 dark:hover:bg-accent-900/40"
+              >
+                {t('Zobacz, jak działa')}
+              </Link>
+            </div>
+          </aside>
+        )}
 
         <section className="space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{t('Częste pytania')}</h2>
@@ -198,7 +258,8 @@ export default function CalculatorShell({ path, title, lead, children, method, f
 
         <p className="max-w-2xl text-xs text-slate-400 dark:text-slate-500">
           {t(
-            'Wynik jest symulacją na podstawie wpisanych liczb, a nie poradą inwestycyjną ani podatkową. Rzeczywiste odsetki i podatek zależą od warunków konkretnego produktu.',
+            disclaimer ??
+              'Wynik jest symulacją na podstawie wpisanych liczb, a nie poradą inwestycyjną ani podatkową. Rzeczywiste odsetki i podatek zależą od warunków konkretnego produktu.',
           )}
         </p>
       </main>

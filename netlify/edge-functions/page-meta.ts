@@ -200,6 +200,25 @@ const PAGES: Record<string, Page> = {
       '<p><a href="/kalkulator">Kalkulator inwestycyjny: lokata, obligacje czy giełda</a> · <a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +
       '</main>',
   },
+  '/kalkulator/podzial-czynszu': {
+    title: 'Kalkulator podziału czynszu - ile płaci każdy współlokator',
+    description:
+      'Podziel czynsz według metrażu: kuchnia i łazienka po równo, pokoje według metrów, rachunki na osobę. Wynik wyślesz współlokatorom linkiem. Bez konta.',
+    image: `${IMAGE_HOST}/og-podzial-czynszu.jpg`,
+    body:
+      `<main style="${WRAPPER_STYLE}">` +
+      '<h1>Kalkulator podziału czynszu: ile płaci każdy współlokator</h1>' +
+      '<p>Pokoje są różne, a czynsz jeden. Kuchnię, łazienkę i przedpokój dzielicie po równo, a za swój pokój każdy płaci według jego metrów. Wynik wyślesz współlokatorom jednym linkiem.</p>' +
+      '<h2>Jak to liczymy</h2>' +
+      '<p>Czynsz za mieszkanie podzielony przez metraż całego mieszkania daje cenę jednego metra. Za metry pokoju płacą osoby, które w nim mieszkają, a wspólne metry (całe mieszkanie minus pokoje) każda osoba płaci po równo. Rachunki za prąd, gaz i internet dzielimy po równo na osobę.</p>' +
+      '<h2>Przykład</h2>' +
+      '<p>Mieszkanie 60 m² za 3 600 zł i 400 zł rachunków, trzy pokoje: 16, 12 i 9 m². Metr kosztuje 60 zł, wspólne 23 m² to 460 zł czynszu na osobę. Pokój 16 m² płaci 1 553,34 zł, pokój 12 m² 1 313,33 zł, a pokój 9 m² 1 133,33 zł. Po równo każdy płaciłby 1 333,33 zł.</p>' +
+      '<h2>Po równo czy według metrażu?</h2>' +
+      '<p>Po równo jest najprościej i działa, gdy pokoje są podobne. Gdy jeden pokój jest wyraźnie większy, podział według metrażu jest uczciwszy. Pokój z balkonem albo własną łazienką? Dopisz mu kilka metrów, na które się umówicie.</p>' +
+      '<p>Kalkulator działa bez zakładania konta. Rachunki co miesiąc rozliczycie we <a href="/rozliczenia">wspólnym rozliczeniu mieszkania</a>.</p>' +
+      '<p><a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +
+      '</main>',
+  },
   '/pit-38': {
     title: 'Kalkulator PIT-38: FIFO i kursy NBP z Twoich transakcji',
     description:
@@ -232,7 +251,7 @@ const PAGES: Record<string, Page> = {
       '<p>Podział po równo, procentowo albo kwotowo. Wydatki w 14 walutach, przeliczane po średnim kursie NBP z dnia wydatku. Podsumowanie do skopiowania na czat. Swoją część przeniesiesz do własnego budżetu. Do 10 osób i 1000 wydatków w jednym rozliczeniu.</p>' +
       '<h2>Czym to się różni od Splitwise?</h2>' +
       '<p>To ten sam pomysł: wspólna lista wydatków i wyliczenie, kto komu ile oddaje. skieta jest po polsku, przelicza waluty po kursie NBP, nie ma reklam, abonamentu ani dziennego limitu wpisów, a swoją część wydatków przeniesiesz do budżetu domowego w tej samej aplikacji.</p>' +
-      '<p><a href="/artykuly/jak-rozliczyc-wyjazd-ze-znajomymi">Jak rozliczyć wyjazd ze znajomymi: kto komu ile</a> · <a href="/artykuly/alternatywa-dla-splitwise-bez-dziennego-limitu">Alternatywa dla Splitwise: rozliczenia bez dziennego limitu</a> · <a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +
+      '<p><a href="/kalkulator/podzial-czynszu">Kalkulator podziału czynszu między współlokatorów</a> · <a href="/artykuly/jak-rozliczyc-wyjazd-ze-znajomymi">Jak rozliczyć wyjazd ze znajomymi: kto komu ile</a> ·<a href="/artykuly/alternatywa-dla-splitwise-bez-dziennego-limitu">Alternatywa dla Splitwise: rozliczenia bez dziennego limitu</a> · <a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +
       '</main>',
   },
   '/regulamin': {
@@ -251,6 +270,7 @@ const PAGES: Record<string, Page> = {
 // no page at all. A copy of src/lib/calculators.ts (an edge function cannot
 // import from src/) - keep the two in step.
 const TOOLS: [string, string][] = [
+  ['/kalkulator/podzial-czynszu', 'Podział czynszu między współlokatorów'],
   ['/kalkulator/procent-skladany', 'Kalkulator procentu składanego'],
   ['/kalkulator/podatek-belki', 'Kalkulator podatku Belki'],
   ['/kalkulator/cel-oszczednosciowy', 'Ile odkładać na cel'],
@@ -339,6 +359,7 @@ export const config = {
     '/kalkulator/lokata',
     '/kalkulator/inflacja',
     '/kalkulator/ikze',
+    '/kalkulator/podzial-czynszu',
     '/pit-38',
     '/rozliczenia',
     '/regulamin',

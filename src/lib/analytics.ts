@@ -69,6 +69,9 @@ type EventName =
   | 'split_joined'
   | 'game_added'
   | 'expense_from_budget'
+  // A public tool's result sent on (from 29.11.2026, `kind`: which tool) -
+  // the rent split is made to be posted in the flat's group chat.
+  | 'calculator_shared'
 
 /** Where a conversion came from, so articles can be compared against the
  * landing page and against each other. */
@@ -80,6 +83,7 @@ export type ConversionSource =
   | 'demo_banner'
   | 'split_link'
   | 'split_page'
+  | 'rent_calc'
 
 type EventParams = {
   source?: ConversionSource

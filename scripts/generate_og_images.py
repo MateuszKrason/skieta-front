@@ -47,6 +47,8 @@ SCHEDULED_TITLES = pathlib.Path(__file__).resolve().parent / 'og_scheduled_title
 PAGE_CARDS = {
     # Preview of every /wspolne/<token> link (netlify/edge-functions/split-meta.ts).
     'wspolne': 'Wspólne wydatki: kto komu ile oddaje?',
+    # /kalkulator/podzial-czynszu (netlify/edge-functions/page-meta.ts), posted in flat chats.
+    'podzial-czynszu': 'Ile płaci każdy współlokator? Podział czynszu według metrażu',
 }
 
 WIDTH, HEIGHT = 1200, 630

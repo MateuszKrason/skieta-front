@@ -35,6 +35,7 @@ const SavingsGoal = lazy(() => import('./pages/calculators/SavingsGoal'))
 const Deposit = lazy(() => import('./pages/calculators/Deposit'))
 const Inflation = lazy(() => import('./pages/calculators/Inflation'))
 const Ikze = lazy(() => import('./pages/calculators/Ikze'))
+const RentSplit = lazy(() => import('./pages/calculators/RentSplit'))
 const Onboarding = lazy(() => import('./pages/Onboarding'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Banking = lazy(() => import('./pages/Banking'))
@@ -124,6 +125,7 @@ const PAGE_TITLES: [string, string][] = [
   ['/kalkulator/procent-skladany', 'Kalkulator procentu składanego po podatku Belki'],
   ['/kalkulator/podatek-belki', 'Kalkulator podatku Belki - ile zostaje z odsetek i zysku'],
   ['/kalkulator/cel-oszczednosciowy', 'Ile odkładać miesięcznie na cel - kalkulator oszczędzania'],
+  ['/kalkulator/podzial-czynszu', 'Kalkulator podziału czynszu - ile płaci każdy współlokator'],
   ['/kalkulator', 'Kalkulator inwestycyjny - lokata, obligacje czy giełda'],
   ['/artykuly', 'Artykuły o finansach osobistych'],
   ['/analiza', 'Analiza'],
@@ -173,6 +175,7 @@ const CANONICAL_SELF_PATHS = [
   '/kalkulator/lokata',
   '/kalkulator/inflacja',
   '/kalkulator/ikze',
+  '/kalkulator/podzial-czynszu',
   '/pit-38',
   '/rozliczenia',
 ]
@@ -221,6 +224,7 @@ export default function App() {
       <Route path="/kalkulator/lokata" element={<Deposit />} />
       <Route path="/kalkulator/inflacja" element={<Inflation />} />
       <Route path="/kalkulator/ikze" element={<Ikze />} />
+      <Route path="/kalkulator/podzial-czynszu" element={<RentSplit />} />
       <Route path="/pit-38" element={<Pit38Landing />} />
       <Route path="/rozliczenia" element={<RozliczeniaLanding />} />
       {/* Open to anyone with the link - friends splitting a trip need no

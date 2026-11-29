@@ -181,6 +181,11 @@ export default function RozliczeniaLanding() {
               </Link>
             </li>
             <li>
+              <Link to="/kalkulator/podzial-czynszu" className="font-medium text-accent-700 dark:text-accent-400 hover:underline">
+                {t('Kalkulator podziału czynszu między współlokatorów')}
+              </Link>
+            </li>
+            <li>
               <Link
                 to="/artykuly/jak-rozliczyc-wyjazd-ze-znajomymi"
                 className="font-medium text-accent-700 dark:text-accent-400 hover:underline"

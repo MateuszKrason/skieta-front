@@ -174,14 +174,17 @@ function NewGroupForm({ initialKind, onCancel }: { initialKind: SplitKind; onCan
   )
 }
 
+const NEW_KIND_PARAM: Record<string, SplitKind> = { para: 'pair', mieszkanie: 'home' }
+
 export default function WspolneLista() {
   const { t } = useLanguage()
   // "?nowe" opens the form straight away, for buttons elsewhere that already
   // promise a new event - one tap there should not be followed by another here.
   const [searchParams] = useSearchParams()
-  // "?nowe=para" opens the form for a standing settlement of two.
+  // "?nowe=para" opens the form for a standing settlement of two, "?nowe=mieszkanie"
+  // for a shared flat (the rent calculator's way in).
   const [creating, setCreating] = useState<SplitKind | null>(() =>
-    searchParams.has('nowe') ? (searchParams.get('nowe') === 'para' ? 'pair' : 'trip') : null,
+    searchParams.has('nowe') ? (NEW_KIND_PARAM[searchParams.get('nowe') ?? ''] ?? 'trip') : null,
   )
   const { data: groups, isLoading } = useQuery({ queryKey: ['splits'], queryFn: splitsApi.list })
   const pairs = (groups ?? []).filter((g) => g.kind === 'pair')
