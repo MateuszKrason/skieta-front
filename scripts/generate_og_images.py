@@ -49,6 +49,8 @@ PAGE_CARDS = {
     'wspolne': 'Wspólne wydatki: kto komu ile oddaje?',
     # /kalkulator/podzial-czynszu (netlify/edge-functions/page-meta.ts), posted in flat chats.
     'podzial-czynszu': 'Ile płaci każdy współlokator? Podział czynszu według metrażu',
+    # /kalkulator/kto-komu-ile, posted in trip group chats.
+    'kto-komu-ile': 'Kto komu ile? Rozliczenie wyjazdu ze znajomymi bez konta',
 }
 
 WIDTH, HEIGHT = 1200, 630

@@ -84,6 +84,7 @@ export type ConversionSource =
   | 'split_link'
   | 'split_page'
   | 'rent_calc'
+  | 'split_calc'
 
 type EventParams = {
   source?: ConversionSource

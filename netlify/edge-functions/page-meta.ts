@@ -200,6 +200,24 @@ const PAGES: Record<string, Page> = {
       '<p><a href="/kalkulator">Kalkulator inwestycyjny: lokata, obligacje czy giełda</a> · <a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +
       '</main>',
   },
+  '/kalkulator/kto-komu-ile': {
+    title: 'Kalkulator kto komu ile - rozliczenie wyjazdu ze znajomymi',
+    description:
+      'Wpisz, kto ile zapłacił, a kalkulator policzy, kto komu ile oddaje, najmniejszą liczbą przelewów. Bez konta, wynik wyślesz znajomym linkiem.',
+    image: `${IMAGE_HOST}/og-kto-komu-ile.jpg`,
+    body:
+      `<main style="${WRAPPER_STYLE}">` +
+      '<h1>Kalkulator kto komu ile: rozliczenie wyjazdu ze znajomymi</h1>' +
+      '<p>Wpisz, kto ile zapłacił, a kalkulator policzy, kto komu ile oddaje, najmniejszą liczbą przelewów. Bez konta. Wynik wyślesz na grupę jednym linkiem.</p>' +
+      '<h2>Przykład</h2>' +
+      '<p>Ola zapłaciła za domek 1 200 zł, Kuba za zakupy 360 zł, a Ania za paliwo 240 zł. Razem 1 800 zł, po 600 zł na osobę. Ania oddaje Oli 360 zł, a Kuba oddaje Oli 240 zł: dwa przelewy zamiast liczenia każdego wydatku osobno.</p>' +
+      '<h2>Jak to liczymy</h2>' +
+      '<p>Każdy wydatek dzielimy po równo między osoby, których dotyczy. Bilans osoby to to, ile zapłaciła, minus jej część wydatków. Osoba, która oddaje najwięcej, płaci tej, która dostaje najwięcej, aż wszyscy są na zero, więc przelewów jest najwyżej o jeden mniej niż osób.</p>' +
+      '<p>Co jeśli ktoś nie jadł obiadu albo nie jechał autem? Przy wydatku odznacz osoby, których nie dotyczy.</p>' +
+      '<p>Kalkulator działa bez zakładania konta. Gdy każdy ma dopisywać wydatki sam, także w euro po kursie NBP, załóż <a href="/rozliczenia">wspólne rozliczenie</a>.</p>' +
+      '<p><a href="/artykuly/jak-rozliczyc-wyjazd-ze-znajomymi">Jak rozliczyć wyjazd ze znajomymi: kto komu ile</a> · <a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +
+      '</main>',
+  },
   '/kalkulator/podzial-czynszu': {
     title: 'Kalkulator podziału czynszu - ile płaci każdy współlokator',
     description:
@@ -251,7 +269,7 @@ const PAGES: Record<string, Page> = {
       '<p>Podział po równo, procentowo albo kwotowo. Wydatki w 14 walutach, przeliczane po średnim kursie NBP z dnia wydatku. Podsumowanie do skopiowania na czat. Swoją część przeniesiesz do własnego budżetu. Do 10 osób i 1000 wydatków w jednym rozliczeniu.</p>' +
       '<h2>Czym to się różni od Splitwise?</h2>' +
       '<p>To ten sam pomysł: wspólna lista wydatków i wyliczenie, kto komu ile oddaje. skieta jest po polsku, przelicza waluty po kursie NBP, nie ma reklam, abonamentu ani dziennego limitu wpisów, a swoją część wydatków przeniesiesz do budżetu domowego w tej samej aplikacji.</p>' +
-      '<p><a href="/kalkulator/podzial-czynszu">Kalkulator podziału czynszu między współlokatorów</a> · <a href="/artykuly/jak-rozliczyc-wyjazd-ze-znajomymi">Jak rozliczyć wyjazd ze znajomymi: kto komu ile</a> ·<a href="/artykuly/alternatywa-dla-splitwise-bez-dziennego-limitu">Alternatywa dla Splitwise: rozliczenia bez dziennego limitu</a> · <a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +
+      '<p><a href="/kalkulator/kto-komu-ile">Kalkulator kto komu ile: policz rozliczenie bez konta</a> · <a href="/kalkulator/podzial-czynszu">Kalkulator podziału czynszu między współlokatorów</a> · <a href="/artykuly/jak-rozliczyc-wyjazd-ze-znajomymi">Jak rozliczyć wyjazd ze znajomymi: kto komu ile</a> ·<a href="/artykuly/alternatywa-dla-splitwise-bez-dziennego-limitu">Alternatywa dla Splitwise: rozliczenia bez dziennego limitu</a> · <a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +
       '</main>',
   },
   '/regulamin': {
@@ -270,6 +288,7 @@ const PAGES: Record<string, Page> = {
 // no page at all. A copy of src/lib/calculators.ts (an edge function cannot
 // import from src/) - keep the two in step.
 const TOOLS: [string, string][] = [
+  ['/kalkulator/kto-komu-ile', 'Kto komu ile: rozliczenie wyjazdu'],
   ['/kalkulator/podzial-czynszu', 'Podział czynszu między współlokatorów'],
   ['/kalkulator/procent-skladany', 'Kalkulator procentu składanego'],
   ['/kalkulator/podatek-belki', 'Kalkulator podatku Belki'],
@@ -360,6 +379,7 @@ export const config = {
     '/kalkulator/inflacja',
     '/kalkulator/ikze',
     '/kalkulator/podzial-czynszu',
+    '/kalkulator/kto-komu-ile',
     '/pit-38',
     '/rozliczenia',
     '/regulamin',

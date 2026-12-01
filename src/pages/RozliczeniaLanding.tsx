@@ -140,6 +140,12 @@ export default function RozliczeniaLanding() {
               {t('Konto zakładasz w minutę, wystarczy e-mail i hasło.')}
             </p>
           )}
+          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
+            {t('Wyjazd już się skończył?')}{' '}
+            <Link to="/kalkulator/kto-komu-ile" className="font-semibold text-accent-700 dark:text-accent-400 hover:underline">
+              {t('Policz, kto komu ile, bez konta →')}
+            </Link>
+          </p>
         </div>
 
         <section className="space-y-2">
@@ -178,6 +184,11 @@ export default function RozliczeniaLanding() {
             <li>
               <Link to="/" className="font-medium text-accent-700 dark:text-accent-400 hover:underline">
                 {t('skieta - darmowa aplikacja do budżetu domowego')}
+              </Link>
+            </li>
+            <li>
+              <Link to="/kalkulator/kto-komu-ile" className="font-medium text-accent-700 dark:text-accent-400 hover:underline">
+                {t('Kalkulator kto komu ile: rozliczenie wyjazdu bez konta')}
               </Link>
             </li>
             <li>
