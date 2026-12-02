@@ -206,7 +206,7 @@ export default function TripSplit() {
       method={[
         'Każdy wydatek dzielimy po równo między osoby, których dotyczy, z dokładnością do grosza.',
         'Bilans osoby to to, ile zapłaciła, minus jej część wszystkich wydatków. Na plusie dostaje pieniądze, na minusie oddaje.',
-        'Przelewy: osoba, która oddaje najwięcej, płaci tej, która dostaje najwięcej, i tak dalej, aż wszyscy są na zero. Przelewów jest najwyżej o jeden mniej niż osób.',
+        'Przelewy: najpierw szukamy osób, które mogą rozliczyć się tylko między sobą, a w każdej takiej grupie osoba, która oddaje najwięcej, płaci tej, która dostaje najwięcej. Dzięki temu przelewów jest tak mało, jak się da.',
         'Grosze, które nie dzielą się równo, trafiają do osób wyżej na liście, więc suma zawsze się zgadza. Tak samo liczy wspólne rozliczenie w skiecie.',
       ]}
       faq={[

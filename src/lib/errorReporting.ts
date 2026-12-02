@@ -23,6 +23,11 @@
 const DSN = import.meta.env.VITE_SENTRY_DSN as string | undefined
 const ENVIRONMENT = (import.meta.env.VITE_SENTRY_ENVIRONMENT as string | undefined) ?? 'production'
 
+/** An address without the part after "#": the public calculators keep what people typed there (names, amounts). */
+export function withoutHash(address: string): string {
+  return address.split('#')[0]
+}
+
 type BufferedError = { error: unknown; source: 'error' | 'unhandledrejection' }
 
 let buffered: BufferedError[] = []
@@ -55,6 +60,19 @@ export function initErrorReporting() {
           // Errors only. Tracing and session replay both cost quota and would
           // record what people type into a budget.
           tracesSampleRate: 0,
+          // The SDK attaches the page address, and a trail of the addresses
+          // before it, with everything after "#" included.
+          beforeSend: (event) => {
+            if (event.request?.url) event.request.url = withoutHash(event.request.url)
+            return event
+          },
+          beforeBreadcrumb: (breadcrumb) => {
+            for (const key of ['from', 'to', 'url'] as const) {
+              const value = breadcrumb.data?.[key]
+              if (breadcrumb.data && typeof value === 'string') breadcrumb.data[key] = withoutHash(value)
+            }
+            return breadcrumb
+          },
           // Browser extensions and injected scripts throw inside our page and
           // are not our bugs; they used to be most of the noise in any web
           // error tracker.

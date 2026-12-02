@@ -212,7 +212,7 @@ const PAGES: Record<string, Page> = {
       '<h2>Przykład</h2>' +
       '<p>Ola zapłaciła za domek 1 200 zł, Kuba za zakupy 360 zł, a Ania za paliwo 240 zł. Razem 1 800 zł, po 600 zł na osobę. Ania oddaje Oli 360 zł, a Kuba oddaje Oli 240 zł: dwa przelewy zamiast liczenia każdego wydatku osobno.</p>' +
       '<h2>Jak to liczymy</h2>' +
-      '<p>Każdy wydatek dzielimy po równo między osoby, których dotyczy. Bilans osoby to to, ile zapłaciła, minus jej część wydatków. Osoba, która oddaje najwięcej, płaci tej, która dostaje najwięcej, aż wszyscy są na zero, więc przelewów jest najwyżej o jeden mniej niż osób.</p>' +
+      '<p>Każdy wydatek dzielimy po równo między osoby, których dotyczy. Bilans osoby to to, ile zapłaciła, minus jej część wydatków. Najpierw szukamy osób, które mogą rozliczyć się tylko między sobą, a w każdej takiej grupie osoba, która oddaje najwięcej, płaci tej, która dostaje najwięcej. Dzięki temu przelewów jest tak mało, jak się da.</p>' +
       '<p>Co jeśli ktoś nie jadł obiadu albo nie jechał autem? Przy wydatku odznacz osoby, których nie dotyczy.</p>' +
       '<p>Kalkulator działa bez zakładania konta. Gdy każdy ma dopisywać wydatki sam, także w euro po kursie NBP, załóż <a href="/rozliczenia">wspólne rozliczenie</a>.</p>' +
       '<p><a href="/artykuly/jak-rozliczyc-wyjazd-ze-znajomymi">Jak rozliczyć wyjazd ze znajomymi: kto komu ile</a> · <a href="/">skieta - darmowa aplikacja do budżetu domowego</a></p>' +

@@ -71,6 +71,34 @@ describe('settleTrip', () => {
 })
 
 describe('simplifyDebts', () => {
+  it('finds the people who can settle among themselves', () => {
+    // 5 = 3 + 2 and 4 = 4: three transfers. Biggest-with-biggest over everybody needs four.
+    expect(simplifyDebts([500, -300, -200, 400, -400])).toEqual([
+      { from: 4, to: 3, cents: 400 },
+      { from: 1, to: 0, cents: 300 },
+      { from: 2, to: 0, cents: 200 },
+    ])
+  })
+
+  it('always squares everybody, for as many people as the calculator takes', () => {
+    let seed = 7
+    const next = () => (seed = (seed * 16807) % 2147483647)
+    for (let round = 0; round < 200; round += 1) {
+      const people = 2 + (next() % 11)
+      const nets = Array.from({ length: people - 1 }, () => ((next() % 9) - 4) * 1000)
+      nets.push(-nets.reduce((a, b) => a + b, 0))
+      const left = [...nets]
+      const transfers = simplifyDebts(nets)
+      for (const t of transfers) {
+        expect(t.cents).toBeGreaterThan(0)
+        left[t.from] += t.cents
+        left[t.to] -= t.cents
+      }
+      expect(left.every((v) => v === 0)).toBe(true)
+      expect(transfers.length).toBeLessThanOrEqual(Math.max(0, nets.filter((v) => v !== 0).length - 1))
+    }
+  })
+
   it('never needs more transfers than people minus one', () => {
     const transfers = simplifyDebts([500, -100, -100, -100, -200])
     expect(transfers.length).toBeLessThanOrEqual(4)

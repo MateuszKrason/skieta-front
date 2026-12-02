@@ -111,6 +111,11 @@ export function initAnalytics() {
     script.dataset.domain = SITE as string
   } else {
     script.dataset.websiteId = SITE as string
+    // Umami keeps the part of the address after "#" unless told not to, and the
+    // public calculators put what people typed there (names, amounts) so that a
+    // link can reopen it. Without this the page's promise that those numbers
+    // never reach us was false (found 2.12.2026, live since 29.11).
+    script.dataset.excludeHash = 'true'
   }
   document.head.appendChild(script)
 }

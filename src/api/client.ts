@@ -21,6 +21,9 @@ export const tokenStore = {
 
 export const api = axios.create({ baseURL: BASE_URL })
 
+/** Fired when a session could not be renewed and its tokens have been dropped. */
+export const SESSION_EXPIRED_EVENT = 'skieta:session-expired'
+
 /** Fired when the backend refuses something a demo session may not do; the event's `detail` is the refusal code. */
 export const DEMO_BLOCKED_EVENT = 'skieta:demo-blocked'
 const DEMO_BLOCKED_CODES = ['demo_read_only', 'demo_disabled']
@@ -93,7 +96,15 @@ api.interceptors.response.use(
         original.headers.Authorization = `Bearer ${newAccess}`
         return api(original)
       }
-      window.location.href = '/logowanie'
+      // The session is over, but the page on screen may not need one: a
+      // calculator opened from a friend's link, an article, a shared
+      // settlement. Sending every page to /logowanie threw the visitor out of
+      // those and lost what the link carried after "#". AuthContext forgets the
+      // user instead, and ProtectedRoute does the redirect where one is needed.
+      window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))
+      // Once more as a visitor: public endpoints answer, the rest are refused.
+      original.headers.delete('Authorization')
+      return api(original)
     }
     const demoCode = (error.response?.data as { code?: string } | undefined)?.code
     if (error.response?.status === 403 && demoCode && DEMO_BLOCKED_CODES.includes(demoCode)) {

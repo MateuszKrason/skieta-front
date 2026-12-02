@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { api, tokenStore } from '../api/client'
+import { api, SESSION_EXPIRED_EVENT, tokenStore } from '../api/client'
 import { useLanguage, type Language } from '../i18n/LanguageContext'
 import { useTheme } from '../theme/ThemeContext'
 import { takeSignupSource } from '../lib/analytics'
@@ -79,6 +79,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } else {
       setLoading(false)
     }
+  }, [])
+
+  // The session ran out (see api/client.ts). Pages that need an account are
+  // sent to /logowanie by ProtectedRoute the moment there is no user; the ones
+  // that do not stay open. The cache is cleared by the next login, not here:
+  // clearing it would also drop the request a public page is waiting for.
+  useEffect(() => {
+    const onExpired = () => setUser(null)
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired)
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired)
   }, [])
 
   async function login(username: string, password: string, otp?: string) {

@@ -8,9 +8,10 @@ import { distributeCents } from './splits'
 //   grosze by largest remainder, the extra grosz going to whoever is
 //   earlier on the list (resolve_shares / _distribute);
 // - a person's balance is what they paid minus their parts;
-// - the transfers pair the biggest debtor with the biggest creditor, in
-//   order, two pointers over the sorted lists (simplify_debts) - never more
-//   than (people - 1) transfers, and nobody both pays and receives.
+// - the transfers are the fewest possible (simplify_debts): people who can
+//   square among themselves are found first, and inside each such group the
+//   biggest debtor pays the biggest creditor, in order - never more than
+//   (people - 1) transfers, and nobody both pays and receives.
 
 export const MAX_PEOPLE = 12
 export const MAX_EXPENSES = 40
@@ -61,14 +62,58 @@ export function participants(expense: TripExpense, peopleCount: number): number[
   return chosen.length > 0 ? chosen.sort((a, b) => a - b) : Array.from({ length: peopleCount }, (_, i) => i)
 }
 
-/** Mirrors simplify_debts: nets in grosze, transfers in grosze. */
+/** Splits the people with something to settle into as many groups as possible that square among themselves. */
+function selfSettlingGroups(nets: number[]): number[][] {
+  const people = nets.map((_, i) => i).filter((i) => nets[i] !== 0)
+  const full = (1 << people.length) - 1
+  const sums = new Array<number>(full + 1).fill(0)
+  const groupsIn = new Array<number>(full + 1).fill(0)
+  for (let mask = 1; mask <= full; mask += 1) {
+    const low = 31 - Math.clz32(mask & -mask)
+    sums[mask] = sums[mask & (mask - 1)] + nets[people[low]]
+    let best = 0
+    for (let k = 0; k < people.length; k += 1) {
+      if (mask & (1 << k)) best = Math.max(best, groupsIn[mask ^ (1 << k)])
+    }
+    groupsIn[mask] = best + (sums[mask] === 0 ? 1 : 0)
+  }
+  const groups: number[][] = []
+  let current: number[] = []
+  let mask = full
+  while (mask) {
+    const closes = sums[mask] === 0 ? 1 : 0
+    if (closes && current.length > 0) {
+      groups.push(current)
+      current = []
+    }
+    let k = 0
+    while (!(mask & (1 << k)) || groupsIn[mask ^ (1 << k)] + closes !== groupsIn[mask]) k += 1
+    current.push(people[k])
+    mask ^= 1 << k
+  }
+  if (current.length > 0) groups.push(current)
+  return groups
+}
+
+/** Mirrors simplify_debts: the fewest transfers there can be. Nets and transfers in grosze.
+ *
+ * Pairing the biggest debtor with the biggest creditor over the whole group
+ * is not enough for that: with +5, -3, -2, +4, -4 it needs four transfers where
+ * three do. So people who can square among themselves are found first. */
 export function simplifyDebts(nets: number[]): { from: number; to: number; cents: number }[] {
-  const debtors = nets
-    .map((v, i) => ({ i, left: -v }))
+  const biggestDebt = (group: number[]) => Math.max(...group.map((i) => -nets[i]))
+  return selfSettlingGroups(nets)
+    .sort((a, b) => biggestDebt(b) - biggestDebt(a) || Math.min(...a) - Math.min(...b))
+    .flatMap((group) => pairOff(nets, group))
+}
+
+function pairOff(nets: number[], group: number[]): { from: number; to: number; cents: number }[] {
+  const debtors = group
+    .map((i) => ({ i, left: -nets[i] }))
     .filter((d) => d.left > 0)
     .sort((a, b) => b.left - a.left || a.i - b.i)
-  const creditors = nets
-    .map((v, i) => ({ i, left: v }))
+  const creditors = group
+    .map((i) => ({ i, left: nets[i] }))
     .filter((c) => c.left > 0)
     .sort((a, b) => b.left - a.left || a.i - b.i)
   const transfers: { from: number; to: number; cents: number }[] = []
